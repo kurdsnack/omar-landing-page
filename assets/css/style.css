@@ -1,0 +1,570 @@
+/* ============================================================
+   Design tokens
+   ============================================================ */
+:root {
+  --color-bg:           #F8F5F0;
+  --color-text:         #211D19;
+  --color-accent:       #20b2aa;
+  --color-accent-text:  #178A86;
+  --color-muted:        #8C8480;
+  --color-surface:      #EDE9E3;
+
+  --font-body:          'Source Serif 4', Georgia, serif;
+  --font-size-base:     18px;
+  --font-size-sm:       15px;
+  --line-height-body:   1.7;
+  --line-height-heading: 1.2;
+
+  --space-section:      6rem;
+  --space-block:        2.5rem;
+  --max-width-prose:    68ch;
+  --max-width-page:     800px;
+  --px:                 1.25rem;
+}
+
+/* ============================================================
+   Reset & base
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: var(--font-size-base);
+}
+
+body {
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: var(--line-height-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--color-accent-text);
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 3px;
+  transition: color 0.15s;
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+/* ============================================================
+   Accessibility
+   ============================================================ */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  background: var(--color-text);
+  color: var(--color-bg);
+  padding: 0.5rem 1rem;
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+  border-radius: 0 0 4px 4px;
+  z-index: 200;
+  transition: top 0.1s;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* ============================================================
+   Layout
+   ============================================================ */
+.container {
+  max-width: var(--max-width-page);
+  margin-inline: auto;
+  padding-inline: var(--px);
+}
+
+.section {
+  padding-block: var(--space-section);
+  border-top: 1px solid var(--color-surface);
+}
+
+/* ============================================================
+   Nav
+   ============================================================ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-surface);
+}
+
+.nav-inner {
+  max-width: var(--max-width-page);
+  margin-inline: auto;
+  padding: 0.75rem var(--px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-name {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  justify-content: flex-end;
+}
+
+.nav-links a {
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.nav-links a:hover {
+  color: var(--color-accent-text);
+}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero {
+  padding-block: var(--space-section);
+}
+
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  align-items: center;
+  text-align: center;
+}
+
+.headshot {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  flex-shrink: 0;
+  border: 3px solid var(--color-surface);
+}
+
+.hero h1 {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 700;
+  line-height: var(--line-height-heading);
+  max-width: 22ch;
+  margin-inline: auto;
+}
+
+.hero-sub {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  color: var(--color-muted);
+  max-width: 50ch;
+  margin-inline: auto;
+  line-height: 1.6;
+}
+
+@media (min-width: 640px) {
+  .hero-inner {
+    flex-direction: row;
+    text-align: left;
+    align-items: center;
+  }
+
+  .headshot {
+    width: 220px;
+    height: 220px;
+    order: 2;
+  }
+
+  .hero-text {
+    order: 1;
+    flex: 1;
+  }
+
+  .hero h1 {
+    margin-inline: 0;
+  }
+
+  .hero-sub {
+    margin-inline: 0;
+  }
+}
+
+/* ============================================================
+   Section label (small uppercase h2)
+   ============================================================ */
+.section-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-muted);
+  margin-bottom: 2.5rem;
+}
+
+/* ============================================================
+   Throughline
+   ============================================================ */
+.throughline p {
+  max-width: var(--max-width-prose);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+/* ============================================================
+   Proof groups
+   ============================================================ */
+.proof-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.proof-block {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  gap: 1.5rem;
+  padding: 2.25rem 0;
+  border-top: 1px solid var(--color-surface);
+  align-items: start;
+}
+
+.proof-block:last-child {
+  border-bottom: 1px solid var(--color-surface);
+}
+
+.proof-number {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+  padding-top: 0.3rem;
+}
+
+.proof-body h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: var(--line-height-heading);
+  margin-bottom: 0.5rem;
+}
+
+.proof-stat {
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  margin-bottom: 0.85rem;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+.accent-num {
+  color: var(--color-accent-text);
+  font-weight: 700;
+}
+
+.proof-body > p:last-child {
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+/* ============================================================
+   Peer-reviewed publications
+   ============================================================ */
+.publication-list {
+  list-style: none;
+  padding: 0;
+}
+
+.publication-list li {
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--color-surface);
+  counter-increment: pub-counter;
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.publication-list li:last-child {
+  border-bottom: 1px solid var(--color-surface);
+}
+
+.publication-list li::before {
+  content: counter(pub-counter) ".";
+  font-size: var(--font-size-sm);
+  color: var(--color-accent-text);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.publication-list p {
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+.publication-list {
+  counter-reset: pub-counter;
+}
+
+/* ============================================================
+   Invited lectures
+   ============================================================ */
+.lecture-list {
+  list-style: none;
+  padding: 0;
+  counter-reset: lec-counter;
+}
+
+.lecture-list li {
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--color-surface);
+  counter-increment: lec-counter;
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.lecture-list li:last-child {
+  border-bottom: 1px solid var(--color-surface);
+}
+
+.lecture-list li::before {
+  content: counter(lec-counter) ".";
+  font-size: var(--font-size-sm);
+  color: var(--color-accent-text);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.lecture-list p {
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   Conference presentations
+   ============================================================ */
+.conference-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.conference-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--color-surface);
+}
+
+.conference-list li:last-child {
+  border-bottom: 1px solid var(--color-surface);
+}
+
+.conf-logo {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.conference-list p {
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.conf-type {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+  margin-left: 0.25rem;
+}
+
+.conf-type--oral {
+  color: var(--color-accent-text);
+}
+
+/* ============================================================
+   Logo strip
+   ============================================================ */
+.logo-strip {
+  padding-block: 3rem;
+}
+
+.logo-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.affil-logo {
+  height: 52px;
+  max-width: 130px;
+  object-fit: contain;
+  filter: grayscale(100%);
+  opacity: 0.45;
+  transition: filter 0.2s, opacity 0.2s;
+}
+
+.affil-logo:hover {
+  filter: none;
+  opacity: 1;
+}
+
+/* ============================================================
+   Certifications
+   ============================================================ */
+.cert-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.cert-list li {
+  font-size: var(--font-size-sm);
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--color-surface);
+  line-height: 1.5;
+}
+
+.cert-list li:last-child {
+  border-bottom: 1px solid var(--color-surface);
+}
+
+.cert-body {
+  color: var(--color-muted);
+}
+
+/* ============================================================
+   Building now
+   ============================================================ */
+.building-now p {
+  max-width: var(--max-width-prose);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+/* ============================================================
+   Timeline
+   ============================================================ */
+.timeline {
+  padding-block: var(--space-section) 4rem;
+}
+
+.timeline .section-label {
+  margin-bottom: 1.5rem;
+}
+
+.timeline-list {
+  list-style: none;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--color-surface);
+}
+
+.timeline-period {
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+  padding-top: 0.1rem;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.timeline-content h3 {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-muted);
+  line-height: 1.4;
+  margin-bottom: 0.15rem;
+}
+
+.timeline-org {
+  display: block;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--color-muted);
+  margin-bottom: 0.3rem;
+  opacity: 0.8;
+}
+
+.timeline-content p {
+  font-size: 0.82rem;
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.footer {
+  background-color: var(--color-surface);
+  padding-block: 2.5rem;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: center;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2rem;
+}
+
+.footer-links a {
+  font-size: var(--font-size-sm);
+  color: var(--color-muted);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.footer-links a:hover {
+  color: var(--color-accent-text);
+}
